@@ -1,0 +1,11 @@
+# GPU image template for an India-region cloud GPU. Written but NOT built/run in the authoring environment:
+# verify the CUDA/cuDNN tag matches the faster-whisper (CTranslate2) release you install.
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+RUN apt-get update && apt-get install -y --no-install-recommends python3.11 python3-pip ffmpeg && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY pyproject.toml ./
+COPY kasauti ./kasauti
+RUN pip3 install --no-cache-dir ".[api,whisper,diarize]"
+ENV KASAUTI_DEVICE=cuda KASAUTI_COMPUTE=float16 KASAUTI_MODEL=large-v3
+EXPOSE 8000
+CMD ["uvicorn", "kasauti.api:app", "--host", "0.0.0.0", "--port", "8000"]

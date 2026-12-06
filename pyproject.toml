@@ -1,0 +1,19 @@
+[project]
+name = "kasauti"
+version = "0.1.0"
+description = "Reproducible ASR / diarization evaluation, VAD preprocessing and GPU cost profiling for code-mixed Indian meeting audio"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+whisper = ["faster-whisper>=1.0"]
+diarize = ["pyannote.audio>=3.1"]
+silero = ["silero-vad>=5.1"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["kasauti*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
